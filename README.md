@@ -95,17 +95,6 @@ A student fitness and wellness platform built with the **Innovexa Techlets** tea
 - Contact form interface
 - Resume page
 
-## ⚙️ Run locally
-
-This is a static website. No build setup is required.
-
-```bash
-git clone https://github.com/Shivam-Sharma2009/shivam-portfolio.git
-cd shivam-portfolio
-```
-
-Open `index.html` in your browser, or launch it with VS Code **Live Server**.
-
 ## 📬 Connect with me
 
 <div align="center">
