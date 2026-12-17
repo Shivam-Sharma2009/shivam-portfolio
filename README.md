@@ -1,6 +1,6 @@
 <div align="center">
 
-# Shivam Sharma
+# 𝑺𝒉𝒊𝒗𝒂𝒎 𝑺𝒉𝒂𝒓𝒎𝒂
 
 ### Computer Science Student • AI & Machine Learning • Developer
 
