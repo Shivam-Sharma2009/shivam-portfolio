@@ -10,8 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- EmailJS SDK -->
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
@@ -276,10 +274,11 @@
             <a href="https://instagram.com/ravishivamsharma" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
-        <form class="contact-form" id="contact-form" data-aos>
+        <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-aos>
           <!-- Web3Forms Access Key & Config -->
-          <input type="hidden" name="access_key" id="web3forms_key" value="YOUR_ACCESS_KEY_HERE">
+          <input type="hidden" name="access_key" id="web3forms_key" value="6c9f5f3b-20d4-405a-b557-cde0c724fd9e">
           <input type="hidden" name="from_name" value="Portfolio Visitor">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
           <input type="hidden" name="subject" value="New Portfolio Message from Shivam's Website">
           
           <div class="form-group">
@@ -302,10 +301,10 @@
             <span>Send Message</span>
             <i class="fas fa-paper-plane"></i>
           </button>
-          <div class="form-success" id="form-success">
+          <div class="form-success" id="form-success" role="status" aria-live="polite">
             <i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon. 🚀
           </div>
-          <div class="form-error" id="form-error">
+          <div class="form-error" id="form-error" role="alert">
             <i class="fas fa-exclamation-circle"></i> Oops! Something went wrong. Please try again or email me directly.
           </div>
         </form>

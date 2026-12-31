@@ -92,7 +92,7 @@ A student fitness and wellness platform built with the **Innovexa Techlets** tea
 - Animated UI and scroll interactions
 - Dedicated sections for introduction, skills, interests, projects, and contact
 - Live local-time flip clock
-- Contact form interface
+- Contact form with Web3Forms email delivery, basic spam protection, and submission status feedback
 - Resume page
 
 ## 📬 Connect with me

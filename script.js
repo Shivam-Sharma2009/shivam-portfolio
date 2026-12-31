@@ -249,72 +249,53 @@ const formSuccess = document.getElementById('form-success');
 const formError   = document.getElementById('form-error');
 const submitBtn   = document.getElementById('submit-btn');
 
-if (contactForm) {
+if (contactForm && submitBtn && formSuccess && formError) {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (submitBtn.disabled) return;
 
-        const name    = document.getElementById('name').value.trim();
-        const email   = document.getElementById('email').value.trim();
-        const subject = document.getElementById('subject').value.trim();
-        const message = document.getElementById('message').value.trim();
+        formSuccess.style.display = 'none';
+        formError.style.display = 'none';
 
-        if (!name || !email || !message) {
-            alert('Please fill out all required fields.');
-            return;
+        const formData = new FormData(contactForm);
+        for (const field of ['name', 'email', 'custom_subject', 'message']) {
+            const value = String(formData.get(field) || '').trim();
+            if (!value) {
+                alert('Please fill out all required fields.');
+                return;
+            }
+            formData.set(field, value);
         }
 
         const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending message...';
-        submitBtn.disabled  = true;
 
-        const accessKey = document.getElementById('web3forms_key')?.value;
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: formData
+            });
+            const data = await response.json();
 
-        // If a real Web3Forms key is configured, post via Web3Forms API
-        if (accessKey && accessKey !== 'YOUR_ACCESS_KEY_HERE') {
-            try {
-                const formData = new FormData(contactForm);
-                const response = await fetch('https://api.web3forms.com/submit', {
-                    method: 'POST',
-                    body: formData
-                });
-                const data = await response.json();
-
-                if (data.success) {
-                    showSuccess();
-                } else {
-                    throw new Error(data.message || 'Submission failed');
-                }
-            } catch (err) {
-                console.error('Submission error:', err);
-                fallbackToMailto(name, email, subject, message);
+            if (!response.ok || data.success !== true) {
+                throw new Error(data.message || 'Submission failed');
             }
-        } else {
-            // Instant fallback: open user's email client directly to pgcshivamsharma@gmail.com
-            fallbackToMailto(name, email, subject, message);
-        }
 
-        function showSuccess() {
-            submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
             contactForm.reset();
-            if (formSuccess) formSuccess.style.display = 'block';
-            if (formError) formError.style.display = 'none';
-
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
+            formSuccess.style.display = 'block';
             setTimeout(() => {
                 submitBtn.innerHTML = originalBtnHtml;
-                submitBtn.disabled  = false;
-                if (formSuccess) formSuccess.style.display = 'none';
+                submitBtn.disabled = false;
+                formSuccess.style.display = 'none';
             }, 6000);
-        }
-
-        function fallbackToMailto(name, email, subject, message) {
-            const recipient = 'pgcshivamsharma@gmail.com';
-            const mailSubject = encodeURIComponent(subject ? `[Portfolio] ${subject}` : `Message from ${name}`);
-            const mailBody = encodeURIComponent(`Hi Shivam,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-            
-            // Trigger mailto link
-            window.location.href = `mailto:${recipient}?subject=${mailSubject}&body=${mailBody}`;
-
-            showSuccess();
+        } catch (err) {
+            console.error('Contact form submission failed:', err);
+            formError.style.display = 'block';
+            submitBtn.innerHTML = originalBtnHtml;
+            submitBtn.disabled = false;
         }
     });
 }
