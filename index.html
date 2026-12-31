@@ -297,10 +297,11 @@
             <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
             <label for="message">Your Message</label>
           </div>
-          <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+          <button type="submit" class="btn btn-primary btn-full" id="submit-btn" aria-describedby="contact-privacy-notice">
             <span>Send Message</span>
             <i class="fas fa-paper-plane"></i>
           </button>
+          <p class="contact-privacy-notice" id="contact-privacy-notice">Your submission details and IP address are processed via Web3Forms for communication and spam prevention.</p>
           <div class="form-success" id="form-success" role="status" aria-live="polite">
             <i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon. 🚀
           </div>
